@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="section-title">我的上传</view>
+  <view class="material-list">
+    <view class="card" wx:for="{{materials}}" wx:key="{{item.id}}" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="material-title">{{item.title}}</view>
+      <view class="material-info">
+        <text class="material-category">{{item.category}}</text>
+        <text class="material-views">{{item.views}}次浏览</text>
+      </view>
+      <view class="material-footer">
+        <view class="material-time">{{item.uploadTime}}</view>
+        <view class="material-actions">
+          <text class="action-btn" bindtap="editMaterial" data-id="{{item.id}}">编辑</text>
+          <text class="action-btn delete" bindtap="deleteMaterial" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{materials.length === 0}}" class="empty">
+      <text>暂无上传记录</text>
+    </view>
+  </view>
+</view>

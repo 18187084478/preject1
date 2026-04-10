@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索考研资料" value="{{keyword}}" bindinput="onInput" />
+    <button class="search-btn" bindtap="search">搜索</button>
+  </view>
+  
+  <!-- 搜索历史 -->
+  <view wx:if="{{!keyword && history.length > 0}}" class="history-section">
+    <view class="section-header">
+      <text class="section-title">搜索历史</text>
+      <text class="clear-btn" bindtap="clearHistory">清除</text>
+    </view>
+    <view class="history-tags">
+      <text class="history-tag" wx:for="{{history}}" wx:key="{{index}}" bindtap="searchHistory" data-keyword="{{item}}">{{item}}</text>
+    </view>
+  </view>
+  
+  <!-- 热门搜索 -->
+  <view wx:if="{{!keyword}}" class="hot-section">
+    <view class="section-title">热门搜索</view>
+    <view class="hot-tags">
+      <text class="hot-tag" wx:for="{{hotKeywords}}" wx:key="{{index}}" bindtap="searchHot" data-keyword="{{item}}">{{item}}</text>
+    </view>
+  </view>
+  
+  <!-- 搜索结果 -->
+  <view wx:if="{{keyword}}" class="result-section">
+    <view class="section-title">搜索结果</view>
+    <view class="material-list">
+      <view class="card" wx:for="{{results}}" wx:key="{{item.id}}" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="material-title">{{item.title}}</view>
+        <view class="material-info">
+          <text class="material-category">{{item.category}}</text>
+          <text class="material-views">{{item.views}}次浏览</text>
+        </view>
+        <view class="material-footer">
+          <view class="material-author">
+            <image class="avatar" src="{{item.avatar}}"></image>
+            <text>{{item.author}}</text>
+          </view>
+          <view class="material-score">
+            <text class="star">★</text>
+            <text>{{item.score}}</text>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{results.length === 0}}" class="empty">
+        <text>未找到相关资料</text>
+      </view>
+    </view>
+  </view>
+</view>

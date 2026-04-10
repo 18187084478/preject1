@@ -1,0 +1,28 @@
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.clear-btn {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.material-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.material-time {
+  font-size: 24rpx;
+  color: #999999;
+}

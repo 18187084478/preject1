@@ -1,0 +1,17 @@
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.material-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.action-btn.delete {
+  font-size: 24rpx;
+  color: #FF3B30;
+}

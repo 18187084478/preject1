@@ -1,0 +1,33 @@
+<view class="container">
+  <!-- 分类列表 -->
+  <view class="category-list">
+    <view class="category-item {{currentCategory === item.id ? 'active' : ''}}" wx:for="{{categories}}" wx:key="{{item.id}}" bindtap="switchCategory" data-id="{{item.id}}">
+      <view class="category-icon">{{item.icon}}</view>
+      <text class="category-name">{{item.name}}</text>
+    </view>
+  </view>
+  
+  <!-- 资料列表 -->
+  <view class="material-container">
+    <view class="section-title">{{currentCategoryName}}</view>
+    <view class="material-list">
+      <view class="card" wx:for="{{materials}}" wx:key="{{item.id}}" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="material-title">{{item.title}}</view>
+        <view class="material-info">
+          <text class="material-category">{{item.category}}</text>
+          <text class="material-views">{{item.views}}次浏览</text>
+        </view>
+        <view class="material-footer">
+          <view class="material-author">
+            <image class="avatar" src="{{item.avatar}}"></image>
+            <text>{{item.author}}</text>
+          </view>
+          <view class="material-score">
+            <text class="star">★</text>
+            <text>{{item.score}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

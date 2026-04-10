@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="goToSearch">
+    <text class="search-icon">🔍</text>
+    <input class="search-input" placeholder="搜索考研资料" disabled />
+  </view>
+  
+  <!-- 轮播图 -->
+  <swiper class="swiper" indicator-dots="true" autoplay="true" interval="3000" duration="500">
+    <swiper-item>
+      <view class="swiper-item" style="background-color: #007AFF;">
+        <text class="swiper-text">考研备考指南</text>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="swiper-item" style="background-color: #34A853;">
+        <text class="swiper-text">最新真题分享</text>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="swiper-item" style="background-color: #FBBC05;">
+        <text class="swiper-text">名师课程推荐</text>
+      </view>
+    </swiper-item>
+  </swiper>
+  
+  <!-- 热门分类 -->
+  <view class="section">
+    <view class="section-title">热门分类</view>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="{{item.id}}" bindtap="goToCategory" data-id="{{item.id}}">
+        <view class="category-icon">{{item.icon}}</view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 推荐资料 -->
+  <view class="section">
+    <view class="section-title">
+      <text>推荐资料</text>
+      <text class="more" bindtap="loadMore">更多</text>
+    </view>
+    <view class="material-list">
+      <view class="card" wx:for="{{materials}}" wx:key="{{item.id}}" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="material-title">{{item.title}}</view>
+        <view class="material-info">
+          <text class="material-category">{{item.category}}</text>
+          <text class="material-views">{{item.views}}次浏览</text>
+        </view>
+        <view class="material-footer">
+          <view class="material-author">
+            <image class="avatar" src="{{item.avatar}}"></image>
+            <text>{{item.author}}</text>
+          </view>
+          <view class="material-score">
+            <text class="star">★</text>
+            <text>{{item.score}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

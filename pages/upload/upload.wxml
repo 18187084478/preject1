@@ -1,0 +1,45 @@
+<view class="container">
+  <form bindsubmit="uploadMaterial">
+    <view class="form-group">
+      <text class="form-label">资料标题</text>
+      <input class="form-input" name="title" placeholder="请输入资料标题" required />
+    </view>
+    
+    <view class="form-group">
+      <text class="form-label">资料分类</text>
+      <picker class="form-input" name="category" bindchange="bindCategoryChange" value="{{categoryIndex}}" range="{{categories}}">
+        <view class="picker">
+          {{categories[categoryIndex]}}
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-group">
+      <text class="form-label">资料描述</text>
+      <textarea class="form-textarea" name="description" placeholder="请输入资料描述" rows="4" required />
+    </view>
+    
+    <view class="form-group">
+      <text class="form-label">上传文件</text>
+      <view class="upload-area" bindtap="chooseFile">
+        <text class="upload-icon">📁</text>
+        <text class="upload-text">{{fileName || '点击选择文件'}}</text>
+      </view>
+      <input type="hidden" name="filePath" value="{{filePath}}" />
+    </view>
+    
+    <view class="form-group">
+      <text class="form-label">封面图片（可选）</text>
+      <view class="upload-area" bindtap="chooseImage">
+        <image wx:if="{{coverImage}}" src="{{coverImage}}" class="cover-image"></image>
+        <view wx:else class="upload-placeholder">
+          <text class="upload-icon">🖼️</text>
+          <text class="upload-text">点击选择封面</text>
+        </view>
+      </view>
+      <input type="hidden" name="coverImage" value="{{coverImage}}" />
+    </view>
+    
+    <button form-type="submit" class="btn btn-primary">上传资料</button>
+  </form>
+</view>

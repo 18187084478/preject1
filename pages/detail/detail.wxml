@@ -1,0 +1,62 @@
+<view class="container">
+
+  <!-- 资料信息 -->
+  <view class="card">
+    <view class="material-title">{{material.title}}</view>
+    <view class="material-meta">
+      <view class="meta-item">
+        <text class="meta-label">分类：</text>
+        <text class="meta-value">{{material.category}}</text>
+      </view>
+      <view class="meta-item">
+        <text class="meta-label">浏览：</text>
+        <text class="meta-value">{{material.views}}次</text>
+      </view>
+      <view class="meta-item">
+        <text class="meta-label">评分：</text>
+        <text class="meta-value star">★ {{material.score}}</text>
+      </view>
+    </view>
+    <view class="material-description">{{material.description}}</view>
+    <view class="material-author">
+      <image class="avatar" src="{{material.avatar}}"></image>
+      <view class="author-info">
+        <text class="author-name">{{material.author}}</text>
+        <text class="upload-time">{{material.uploadTime}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn btn-primary" bindtap="downloadMaterial">下载资料</button>
+    <button class="btn btn-default" bindtap="previewMaterial">预览资料</button>
+    <button class="btn btn-default" bindtap="collectMaterial">
+      <text wx:if="!isCollected">❤️ 收藏</text>
+      <text wx:else>💔 取消收藏</text>
+    </button>
+  </view>
+  
+  <!-- 评论区 -->
+  <view class="comment-section">
+    <view class="section-title">评论 ({{comments.length}})</view>
+    <view class="comment-list">
+      <view class="comment-item" wx:for="{{comments}}" wx:key="{{item.id}}">
+        <image class="comment-avatar" src="{{item.avatar}}"></image>
+        <view class="comment-content">
+          <view class="comment-header">
+            <text class="comment-author">{{item.author}}</text>
+            <text class="comment-time">{{item.time}}</text>
+          </view>
+          <text class="comment-text">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 发表评论 -->
+    <view class="comment-form">
+      <input class="comment-input" placeholder="写下你的评论..." value="{{commentContent}}" bindinput="onCommentInput" />
+      <button class="comment-btn" bindtap="submitComment">发送</button>
+    </view>
+  </view>
+</view>

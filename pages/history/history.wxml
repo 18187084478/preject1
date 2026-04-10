@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="section-header">
+    <view class="section-title">浏览历史</view>
+    <text class="clear-btn" bindtap="clearHistory">清空</text>
+  </view>
+  <view class="material-list">
+    <view class="card" wx:for="{{materials}}" wx:key="{{item.id}}" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="material-title">{{item.title}}</view>
+      <view class="material-info">
+        <text class="material-category">{{item.category}}</text>
+        <text class="material-time">{{item.viewTime}}</text>
+      </view>
+    </view>
+    <view wx:if="{{materials.length === 0}}" class="empty">
+      <text>暂无浏览记录</text>
+    </view>
+  </view>
+</view>
